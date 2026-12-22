@@ -3,3 +3,11 @@ body {
     background-color: #f8f9fa;
   }
   
+/* Mobile: the fixed navbar is ~110px tall; keep each page's first label/heading below it */
+@media (max-width: 768px) {
+  body .about-hero-section,
+  body .demo-feature-section,
+  body .contact-hero {
+    padding-top: 130px;
+  }
+}

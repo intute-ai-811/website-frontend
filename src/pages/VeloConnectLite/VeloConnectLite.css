@@ -3,7 +3,6 @@
    Matching Vision Page Aesthetics
    ========================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
 
 :root {
   /* Color Palette - Matching Vision Page */
@@ -384,7 +383,9 @@
    ========================================== */
 
 .vcl-specs-section {
-  padding-top: clamp(40px, 6vw, 60px);
+  padding: clamp(40px, 6vw, 60px) clamp(20px, 5vw, 40px) 0;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
 .vcl-specs-grid {
@@ -525,7 +526,7 @@
 
 .vcl-app-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: clamp(20px, 3vw, 24px);
 }
 

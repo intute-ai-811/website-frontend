@@ -1,4 +1,4 @@
-import React from "react";
+import { Link } from "react-router-dom";
 import "./footer.css";
 import { 
   FaLinkedin, 
@@ -40,12 +40,13 @@ const Footer = () => {
           <div className="footer-section">
             <h3 className="footer-heading">Quick Links</h3>
             <div className="footer-links">
-              <a href="/" className="footer-link">Home</a>
-              <a href="/about" className="footer-link">About Us</a>
-              <a href="/vision" className="footer-link">Our Vision</a>
-              <a href="/get-demo" className="footer-link">Products</a>
-              <a href="/team" className="footer-link">Our Team</a>
-              <a href="/contact" className="footer-link">Contact</a>
+              <Link to="/" className="footer-link">Home</Link>
+              <Link to="/about" className="footer-link">About Us</Link>
+              <Link to="/vision" className="footer-link">Our Vision</Link>
+              <Link to="/get-demo" className="footer-link">Products</Link>
+              <Link to="/team" className="footer-link">Our Team</Link>
+              <Link to="/blog" className="footer-link">Blog</Link>
+              <Link to="/contact" className="footer-link">Contact</Link>
             </div>
           </div>
 
@@ -92,7 +93,7 @@ const Footer = () => {
             <div className="footer-contact-item">
               <FaEnvelope size={22} className="footer-contact-icon" />
               <div className="footer-contact-text">
-                <a href="mailto:info@intute.ai">info@intute.ai</a>
+                <a href="mailto:info@intute.in">info@intute.in</a>
               </div>
             </div>
 

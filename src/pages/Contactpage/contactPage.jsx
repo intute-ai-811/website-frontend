@@ -1,4 +1,4 @@
-import React, { useState, useRef, Suspense, lazy } from "react";
+import { useState, useRef, Suspense, lazy } from "react";
 import axios from "axios";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./contactPage.css";
@@ -11,7 +11,7 @@ import { MdEmail } from "react-icons/md";
 const MapComponent = lazy(() => import("../../components/MapComponent"));
 
 const ContactUs = () => {
-  const [formData, setFormData] = useState({ name: "", email: "", message: "" });
+  const [formData, setFormData] = useState({ name: "", email: "", message: "", website: "" });
   const [statusMessage, setStatusMessage] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const isSubmittingRef = useRef(false);
@@ -28,6 +28,7 @@ const ContactUs = () => {
       name: formData.name.trim(),
       email: formData.email.trim(),
       message: formData.message.trim(),
+      website: formData.website, // honeypot: always empty for real users
     };
 
     if (!trimmedData.name || !trimmedData.email || !trimmedData.message) {
@@ -45,10 +46,13 @@ const ContactUs = () => {
         headers: { "Content-Type": "application/json" },
       });
       setStatusMessage("Message sent successfully!");
-      setFormData({ name: "", email: "", message: "" });
+      setFormData({ name: "", email: "", message: "", website: "" });
       setTimeout(() => setStatusMessage(""), 5000);
     } catch (error) {
-      setStatusMessage("Error sending message. Try again later.");
+      const serverError = error.response?.data?.error;
+      setStatusMessage(
+        serverError ? `Error: ${serverError}` : "Error sending message. Try again later."
+      );
       console.error("Form submission error:", error);
       setTimeout(() => setStatusMessage(""), 5000);
     } finally {
@@ -163,6 +167,20 @@ const ContactUs = () => {
                 />
               </div>
 
+              {/* Honeypot for spam bots: hidden from people and screen readers */}
+              <div className="contact-hp" aria-hidden="true">
+                <label htmlFor="website">Website</label>
+                <input
+                  type="text"
+                  id="website"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={formData.website}
+                  onChange={handleChange}
+                />
+              </div>
+
               <button 
                 type="submit" 
                 className="submit-button"
@@ -174,7 +192,9 @@ const ContactUs = () => {
 
               {statusMessage && (
                 <motion.div
-                  className={`status-message ${statusMessage.includes("Error") ? "error" : "success"}`}
+                  role="status"
+                  aria-live="polite"
+                  className={`status-message ${/^(Error|Please)/.test(statusMessage) ? "error" : "success"}`}
                   initial={{ opacity: 0, y: -10 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0 }}

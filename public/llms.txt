@@ -1,0 +1,27 @@
+# Intute.ai
+
+> Intute.ai Technologies Pvt Ltd is a DPIIT-recognised Indian startup (Noida, Uttar Pradesh) building AI-powered mobility and automation products: the VeloConnect Lite vehicle control unit, AI driver-distraction detection, and real-time EV dashboards and analytics. The company combines Model-Based Design, embedded firmware and efficient AI models to deliver low-cost, scalable solutions for road, vehicle and driver safety.
+
+- Website: https://www.intute.in/
+- Email: info@intute.in
+- Address: A5, Sector-68, Noida 201303, Uttar Pradesh, India
+- Founder: Akshay Aggarwal (17+ years in automation systems, EV traction control and system integration)
+- EV analytics portal: https://analytics.intute.in/
+
+## Products
+
+- [Products overview](https://www.intute.in/get-demo): VeloConnect Lite, Driver Distraction Detection and the Advanced EV Dashboard, with demo videos.
+- [VeloConnect Lite](https://www.intute.in/products/veloconnect-lite): ESP32 dual-core logic controller / vehicle control unit with Bluetooth, GSM, Wi-Fi, CAN Bus and USB; 12 rugged digital inputs (9–80V), 1 analog input (0–5V), 1 relay output, 7–14.4V DC supply. A companion mobile app pairs over Bluetooth to read battery and sensor data over CAN, command motors and actuators, view live charts and fault indicators, and export/import configuration profiles. Suited to EV VCUs and micro-PLC use.
+- Driver Distraction Detection: real-time computer-vision system that detects phone use and drowsiness and issues instant alerts.
+- Advanced EV Dashboard: real-time display of motor RPM, battery level, voltage, temperature and more, with analytics and fault detection.
+
+## Company
+
+- [About Us](https://www.intute.in/about): core strengths in embedded firmware, adaptive intelligence, computational design, seamless connectivity and smart monitoring.
+- [Our Vision](https://www.intute.in/vision): intelligent driver assistance, connected infrastructure, sustainable energy integration and smarter streets.
+- [Our Team](https://www.intute.in/team): engineers and researchers across embedded systems, full-stack software, DevOps and applied AI.
+- [Contact](https://www.intute.in/contact): demos, integrations and partnerships.
+
+## Articles
+
+- [Can India Have Autonomous Driving?](https://www.intute.in/blog): founder Akshay Aggarwal on the sensors autonomy needs (LiDAR, radar, cameras, ultrasonic, IMU/GNSS), India's unique road challenges, and a different road to autonomy.

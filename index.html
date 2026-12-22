@@ -2,28 +2,77 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    
-    <!-- Updated favicon -->
-    <link rel="icon" type="image/png" href="/src/assets/IntuteAIYellow.png" />
-    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0a0a" />
+
+    <!--app-head-->
+    <title>Intute.ai | AI for Mobility, EV Control & Driver Safety</title>
+    <meta name="description" content="Intute.ai builds AI-powered mobility solutions: VeloConnect Lite vehicle control units, driver distraction detection and real-time EV analytics." />
+    <!--/app-head-->
+
+    <meta property="og:site_name" content="Intute.ai" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:image" content="https://www.intute.in/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Intute.ai – AI for Mobility & Electric Vehicles" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://www.intute.in/og-image.png" />
+
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-friendly site summary" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
-    />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap"
       rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Mono:wght@400;700&family=Syne:wght@400..800&family=Crimson+Pro:wght@400;500;600;700&display=swap"
     />
-    <style>
-      @import url("https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap");
-    </style>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Intute.AI</title>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://www.intute.in/#organization",
+            "name": "Intute.ai Technologies Pvt Ltd",
+            "alternateName": "Intute.ai",
+            "url": "https://www.intute.in/",
+            "logo": "https://www.intute.in/favicon.png",
+            "image": "https://www.intute.in/og-image.png",
+            "email": "info@intute.in",
+            "description": "Indian AI startup building vehicle control units, driver-safety computer vision and EV analytics for mobility and automation.",
+            "founder": { "@type": "Person", "name": "Akshay Aggarwal" },
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "A5, Sector-68",
+              "addressLocality": "Noida",
+              "addressRegion": "Uttar Pradesh",
+              "postalCode": "201303",
+              "addressCountry": "IN"
+            },
+            "sameAs": [
+              "https://linkedin.com/company/intute-ai-technologies-pvt-ltd",
+              "https://www.instagram.com/intute_ai",
+              "https://www.youtube.com/@Intute-Ai"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://www.intute.in/#website",
+            "url": "https://www.intute.in/",
+            "name": "Intute.ai",
+            "publisher": { "@id": "https://www.intute.in/#organization" }
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><!--app-html--></div>
+    <noscript>Intute.ai works best with JavaScript enabled.</noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

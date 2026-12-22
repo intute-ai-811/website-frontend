@@ -1,5 +1,4 @@
 // Teampage.jsx
-import React from "react";
 import { motion } from "framer-motion";
 import { FaLinkedinIn } from "react-icons/fa";
 import "./teampage.css";

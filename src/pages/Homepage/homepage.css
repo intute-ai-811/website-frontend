@@ -3,7 +3,6 @@
    Matching Vision Page Aesthetics
    ========================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
 
 :root {
   /* Color Palette - AI & Mobility Theme (Matching Vision Page) */
@@ -190,6 +189,7 @@ body {
 
 .dpiit-badge {
   display: inline-block;
+  margin-top: 12px;
   padding: 12px 28px;
   background: rgba(255, 242, 0, 0.1);
   border: 1px solid rgba(255, 242, 0, 0.3);

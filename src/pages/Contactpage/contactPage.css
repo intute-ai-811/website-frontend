@@ -3,7 +3,6 @@
    Matching Vision Page Aesthetics
    ========================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
 
 :root {
   /* Color Palette - AI & Mobility Theme */
@@ -569,7 +568,7 @@
   }
 
   .contact-form {
-    padding: var(--spacing-lg);
+    padding: 24px 20px;
   }
 
   .info-card {
@@ -619,4 +618,12 @@
 .info-card:focus-within {
   outline: 2px solid var(--primary-yellow);
   outline-offset: 4px;
+}
+/* Spam honeypot field: kept out of view without display:none (some bots skip hidden inputs) */
+.contact-hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
 }

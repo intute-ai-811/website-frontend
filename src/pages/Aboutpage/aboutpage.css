@@ -3,7 +3,6 @@
    Matching Vision & Demo Page Aesthetic
    ========================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
 
 :root {
   /* Color Palette - Matching Design System */
@@ -206,8 +205,10 @@
    ========================================== */
 
 .about-strengths-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  /* flex (not grid) so a short last row is centered */
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: clamp(32px, 4vw, 48px);
   max-width: 1400px;
   margin: 0 auto;
@@ -546,4 +547,8 @@
 .about-autonomous-button:focus {
   outline: 2px solid var(--primary-yellow);
   outline-offset: 4px;
+}
+.about-strengths-grid > * {
+  flex: 1 1 320px;
+  max-width: 420px;
 }

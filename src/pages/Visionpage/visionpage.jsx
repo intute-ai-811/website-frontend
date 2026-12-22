@@ -1,4 +1,4 @@
-import React, { useRef } from "react";
+import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import bannerImage from "../../assets/images/Car.jpg";
 import video1 from "../../assets/Intelligent Driver Assistance_1080p.mp4";

@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import "./demoPage.css";
@@ -96,10 +96,10 @@ const FeatureCards = () => {
             <span>Our Solutions</span>
           </div>
           
-          <h2 className="demo-feature-heading">
+          <h1 className="demo-feature-heading">
             Intelligent AI-Powered{" "}
             <span className="demo-highlight-word">Solutions</span>
-          </h2>
+          </h1>
           
           <p className="demo-feature-subtext">
             Discover how our products transform processes with smart automation,
@@ -242,7 +242,7 @@ const FeatureCards = () => {
             ref={modalRef}
             tabIndex={-1}
           >
-            <button className="demo-close-button" onClick={closeModal}>
+            <button className="demo-close-button" onClick={closeModal} aria-label="Close video">
               <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
                 <path d="M15 5L5 15M5 5l10 10" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
               </svg>

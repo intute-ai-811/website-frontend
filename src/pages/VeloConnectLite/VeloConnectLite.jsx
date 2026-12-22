@@ -1,4 +1,5 @@
-import React, { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect } from "react";
+import { Link } from "react-router-dom";
 import "./VeloConnectLite.css";
 import useFocusTrap from "../../hooks/useFocusTrap";
 
@@ -12,7 +13,6 @@ import btIcon from "../../assets/icons/Screenshot_2025-10-03_at_3.41.36_PM-remov
 import gsmIcon from "../../assets/icons/Screenshot_2025-10-03_at_3.41.42_PM-removebg-preview.png";
 import canIcon from "../../assets/icons/Screenshot_2025-10-03_at_3.41.50_PM-removebg-preview.png"; // CAN
 import usbIfIcon from "../../assets/icons/Screenshot_2025-10-03_at_3.41.57_PM-removebg-preview.png"; // USB Interface
-import usbIcon from "../../assets/icons/Screenshot_2025-10-03_at_3.42.04_PM-removebg-preview.png"; // USB
 
 const chips = [
   "ESP-32 Dual-Core",
@@ -110,7 +110,7 @@ export default function VeloConnectLite() {
         <div className="vcl-hero-inner">
           {/* 👉 NEW: product logo above title */}
           <img className="vcl-logo-badge" src={vclLogo} alt="VeloConnect Lite logo" />
-          <h1>VeloConnect Lite </h1>
+          <h1>VeloConnect Lite</h1>
           <p className="vcl-sub">
             ESP-32 based logic controller with Bluetooth, GSM, Wi-Fi, and CAN Bus—built for rugged
             vehicle and automation use.
@@ -179,10 +179,8 @@ export default function VeloConnectLite() {
             <ul className="vcl-bullets">
               <li>Supply: 7–14.4V DC</li>
               <li>DI range: 9–80V tolerant</li>
-              <li>Operating: −20°C to 70°C (typical) *</li>
-              <li>Enclosure: compact, rugged *</li>
+              <li>Enclosure: compact, rugged</li>
             </ul>
-            <p className="vcl-note">* Adjust to your official ratings.</p>
           </div>
         </div>
       </section>
@@ -203,7 +201,7 @@ export default function VeloConnectLite() {
       {/* CONTACT CTA */}
       <section className="vcl-section vcl-cta-strip">
         <h3>Interested in integrating VeloConnect Lite?</h3>
-        <a className="vcl-btn" href="/contact">Contact Sales</a>
+        <Link className="vcl-btn" to="/contact">Contact Sales</Link>
       </section>
 
       {/* VIDEO MODAL */}

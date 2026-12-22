@@ -1,26 +1,14 @@
-# Stage 1: Build the React app with Vite
-FROM node:18 AS builder
-
+# Stage 1: build the site (client bundle + prerendered pages + sitemap)
+FROM node:22-alpine AS builder
 WORKDIR /app
-
 COPY package*.json ./
-
-RUN npm install 
-
+RUN npm ci
 COPY . .
-
 RUN npm run build
 
-# Stage 2: Serve the build with Nginx
+# Stage 2: serve with nginx
 FROM nginx:alpine
-
+COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=builder /app/dist /usr/share/nginx/html
-
-# Optional: custom Nginx config (uncomment if you use it)
-# COPY nginx.conf /etc/nginx/nginx.conf
-
-# Expose port 80 to the outside world
 EXPOSE 80
-
-# Start Nginx
 CMD ["nginx", "-g", "daemon off;"]

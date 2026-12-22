@@ -3,7 +3,6 @@
    Matching Vision Page Aesthetics
    ========================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&family=Crimson+Pro:wght@400;500;600;700&display=swap');
 
 :root {
   /* Color Palette - AI & Mobility Theme */
@@ -332,8 +331,10 @@
 
 /* Tech Grid */
 .tech-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  /* flex so the last row of sensor cards is centered */
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: var(--spacing-md);
   margin: var(--spacing-xl) 0;
 }
@@ -584,4 +585,8 @@
 .tech-card:focus-within {
   outline: 2px solid var(--primary-yellow);
   outline-offset: 4px;
+}
+.tech-grid > * {
+  flex: 1 1 180px;
+  max-width: 240px;
 }

@@ -1,4 +1,3 @@
-import React from "react";
 import "./Mapcomponent.css";
 
 const MapComponent = () => (

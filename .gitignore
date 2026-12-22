@@ -42,7 +42,7 @@ Thumbs.db
 coverage/
 
 # Docker-related (local overrides, volumes, etc.)
-.dockerignore
+
 docker-compose.override.yml
 
 # GitHub Actions artifacts (if any are downloaded or generated locally)

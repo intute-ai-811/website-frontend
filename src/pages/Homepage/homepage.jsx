@@ -77,6 +77,10 @@ const Home = () => {
             ></motion.div>
 
             <h1 className="hero-title">
+              <span className="visually-hidden">
+                Intute.ai – AI-powered mobility, EV control and driver safety solutions
+              </span>
+              <span aria-hidden="true">
               <Typewriter
                 words={[
                   "Welcome to Intute.ai",
@@ -90,6 +94,7 @@ const Home = () => {
                 deleteSpeed={20}
                 delaySpeed={7000}
               />
+              </span>
             </h1>
 
             <motion.p
