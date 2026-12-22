@@ -218,9 +218,10 @@
 
 /* Navigation Links */
 .footer-links {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  column-gap: 36px;
+  row-gap: 14px;
 }
 
 .footer-link {

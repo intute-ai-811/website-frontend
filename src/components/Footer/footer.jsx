@@ -25,8 +25,8 @@ const Footer = () => {
           </div>
           
           <p className="footer-tagline">
-            Pioneering <span className="highlight">AI-driven innovation</span> to 
-            transform industries with intelligent, scalable, and sustainable solutions.
+            <span className="highlight">Electronics, software and automation</span> for
+            electric vehicles: controllers, charging, connected fleets and the lines that build them.
           </p>
 
           <div className="footer-recognition">
@@ -41,10 +41,17 @@ const Footer = () => {
             <h3 className="footer-heading">Quick Links</h3>
             <div className="footer-links">
               <Link to="/" className="footer-link">Home</Link>
+              <Link to="/products/veloconnect-lite" className="footer-link">VeloConnect Lite</Link>
+              <Link to="/products" className="footer-link">Products</Link>
+              <Link to="/products/veloconnect-pro" className="footer-link">VeloConnect Pro</Link>
+              <Link to="/factory-automation" className="footer-link">Automation</Link>
+              <Link to="/products/evcc" className="footer-link">EVCC</Link>
               <Link to="/about" className="footer-link">About Us</Link>
-              <Link to="/vision" className="footer-link">Our Vision</Link>
-              <Link to="/get-demo" className="footer-link">Products</Link>
+              <Link to="/products/telematics" className="footer-link">Telematics &amp; AI</Link>
               <Link to="/team" className="footer-link">Our Team</Link>
+              <Link to="/products/erp" className="footer-link">ERP CRM</Link>
+              <Link to="/get-demo" className="footer-link">Demos</Link>
+              <Link to="/vision" className="footer-link">Our Vision</Link>
               <Link to="/blog" className="footer-link">Blog</Link>
               <Link to="/contact" className="footer-link">Contact</Link>
             </div>

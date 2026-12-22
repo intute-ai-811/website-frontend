@@ -1,26 +1,33 @@
 # Intute.ai
 
-> Intute.ai Technologies Pvt Ltd is a DPIIT-recognised Indian startup (Noida, Uttar Pradesh) building AI-powered mobility and automation products: the VeloConnect Lite vehicle control unit, AI driver-distraction detection, and real-time EV dashboards and analytics. The company combines Model-Based Design, embedded firmware and efficient AI models to deliver low-cost, scalable solutions for road, vehicle and driver safety.
+> Intute.ai Technologies Pvt Ltd (Noida, Uttar Pradesh, India; DPIIT-recognised startup) builds electronics, software and automation for electric vehicles: VeloConnect vehicle control units (Lite 24-pin and Pro 64-pin), the EVCC charging communication controller for CCS, a telematics module with rider apps, a fleet dashboard and AI analytics, and factory automation (PLC programming, winding machines and motor test benches connected to an ERP). One stack, from the vehicle to the decision: controllers read, telematics sends, dashboards and AI act.
 
 - Website: https://www.intute.in/
 - Email: info@intute.in
 - Address: A5, Sector-68, Noida 201303, Uttar Pradesh, India
 - Founder: Akshay Aggarwal (17+ years in automation systems, EV traction control and system integration)
-- EV analytics portal: https://analytics.intute.in/
+- EV portal (fleet dashboard): https://analytics.intute.in/
+- Android apps: VeloConnect 2W (https://play.google.com/store/apps/details?id=com.myproject.twowheeler), VeloConnect 3W (https://play.google.com/store/apps/details?id=com.myproject.delta3w)
 
 ## Products
 
-- [Products overview](https://www.intute.in/get-demo): VeloConnect Lite, Driver Distraction Detection and the Advanced EV Dashboard, with demo videos.
-- [VeloConnect Lite](https://www.intute.in/products/veloconnect-lite): ESP32 dual-core logic controller / vehicle control unit with Bluetooth, GSM, Wi-Fi, CAN Bus and USB; 12 rugged digital inputs (9–80V), 1 analog input (0–5V), 1 relay output, 7–14.4V DC supply. A companion mobile app pairs over Bluetooth to read battery and sensor data over CAN, command motors and actuators, view live charts and fault indicators, and export/import configuration profiles. Suited to EV VCUs and micro-PLC use.
-- Driver Distraction Detection: real-time computer-vision system that detects phone use and drowsiness and issues instant alerts.
-- Advanced EV Dashboard: real-time display of motor RPM, battery level, voltage, temperature and more, with analytics and fault detection.
+- [All products](https://www.intute.in/products): overview and a guide to which product fits which project.
+- [VeloConnect Lite](https://www.intute.in/products/veloconnect-lite): 24-pin vehicle control unit for 12 V vehicles (15 V max). ESP32-C3; 1 CAN bus at 1 Mbit/s; 11 digital inputs 0–80 V; 1 analog input 0–5 V; 1 KTY temperature input; 1 PWM BLDC output with tachometer input; 1 isolated relay 5 A at 30 V; 5 V USB charging (1 A); USB-to-UART. Inputs protected against short to battery and ground. Works with the VeloConnect app over Bluetooth.
+- [VeloConnect Pro](https://www.intute.in/products/veloconnect-pro): 64-pin vehicle control unit. 7–29 V DC supply; CAN0 at 5 Mbit/s and CAN1 at 1 Mbit/s; 16 digital inputs 0–80 V; 4 analog inputs 0–10 V; 4 analog outputs 0–10 V; 2 KTY inputs; 2 PWM motor channels with speed feedback; 8 high-side outputs 5 A each (30 A total), 7 with PWM, with current and fault monitoring; LIN, RS-232, USB-to-UART.
+- [EVCC](https://www.intute.in/products/evcc): Electric Vehicle Communication Controller for CCS charging. DIN 70121 and ISO 15118, including vehicle-to-grid (V2G); ISO 11898 CAN and RS-232 to the vehicle; operates the inlet lock; 9–16 V DC (12 V version) or 18–35 V DC (24 V version); −40 °C to +85 °C.
+- [Telematics, app and AI](https://www.intute.in/products/telematics): telematics module streaming CAN data over LTE, Wi-Fi or Ethernet; fleet dashboard (fleet map, live charts, fault history, raw data export); rider apps for 2W and 3W; AI analytics with daily sensor checks, weekly re-learned normal ranges and a 14-day maintenance risk outlook. Charge-time prediction model (in development): 81.1% of predictions within 10% of actual, against 32.1% for a simple charging-rate estimate, on test data. Also runs fleets of electric loaders, excavators and forklifts, white-labelled for customers.
+- [ERP CRM](https://www.intute.in/products/erp): Intute.ai's own ERP CRM for manufacturers. Sales and CRM (enquiries, quotations, proforma and customer invoices, orders), purchase (suppliers, purchase orders, purchase invoices), stores (raw materials, finished goods, stock history), production (BOMs, work orders, motor winding recipes), quality (goods receipt QC, NCRs, PDI, motor test results), dispatch (delivery challans, dispatch tracking), service (repair records, queries) and HR (employees, attendance, payslips). Role-based access, more than one company, real-time updates, PDF documents, scheduled email reports, an AI assistant and a customer portal.
+- [Factory automation](https://www.intute.in/factory-automation): PLC programming, CAN-connected winding machines and motor test benches. Operator starts the test in a tablet app, a VeloConnect VCU runs the bench, and the ERP records the result against the motor serial number with approved criteria and controlled corrections.
+- [Demos](https://www.intute.in/get-demo): videos of VeloConnect Lite, AI driver distraction detection and the EV dashboard.
+
+Datasheets and pinouts are available on request through the contact page.
 
 ## Company
 
-- [About Us](https://www.intute.in/about): core strengths in embedded firmware, adaptive intelligence, computational design, seamless connectivity and smart monitoring.
+- [About Us](https://www.intute.in/about): embedded firmware, Model-Based Design, connectivity and applied AI.
 - [Our Vision](https://www.intute.in/vision): intelligent driver assistance, connected infrastructure, sustainable energy integration and smarter streets.
-- [Our Team](https://www.intute.in/team): engineers and researchers across embedded systems, full-stack software, DevOps and applied AI.
-- [Contact](https://www.intute.in/contact): demos, integrations and partnerships.
+- [Our Team](https://www.intute.in/team): engineers across embedded systems, full-stack software, DevOps and cloud, real-time systems and applied AI.
+- [Contact](https://www.intute.in/contact): quotes, datasheets, dashboard demos and partnerships.
 
 ## Articles
 

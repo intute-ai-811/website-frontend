@@ -1,4 +1,5 @@
 import { useState, useRef, Suspense, lazy } from "react";
+import { useSearchParams } from "react-router-dom";
 import axios from "axios";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./contactPage.css";
@@ -10,7 +11,32 @@ import { MdEmail } from "react-icons/md";
 // Lazy load the map component
 const MapComponent = lazy(() => import("../../components/MapComponent"));
 
+const INTERESTS = [
+  "VeloConnect Lite",
+  "VeloConnect Pro",
+  "EVCC",
+  "Telematics and fleet dashboard",
+  "Factory automation",
+  "Datasheet or pinout",
+  "Partnership",
+  "Other",
+];
+
+const TELL_US = [
+  ["Vehicle controller", "Vehicle type, battery voltage, the CAN networks, and the signals and loads to control"],
+  ["Charging", "Battery voltage, charging power you are aiming for, and the vehicle's CAN setup"],
+  ["Telematics and dashboard", "Number and type of vehicles, and what you want to track"],
+  ["Factory automation", "What the line builds, the machines on it, and what to measure or automate"],
+];
+
+// Max length the backend accepts for the interest label (it travels inside the message).
+const MAX_INTEREST = 80;
+
 const ContactUs = () => {
+  const [searchParams] = useSearchParams();
+  const askedFor = (searchParams.get("interest") || "").trim().slice(0, MAX_INTEREST);
+  const interestOptions = askedFor && !INTERESTS.includes(askedFor) ? [askedFor, ...INTERESTS] : INTERESTS;
+  const [interest, setInterest] = useState(askedFor);
   const [formData, setFormData] = useState({ name: "", email: "", message: "", hp_field: "" });
   const [statusMessage, setStatusMessage] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -27,11 +53,13 @@ const ContactUs = () => {
     const trimmedData = {
       name: formData.name.trim(),
       email: formData.email.trim(),
-      message: formData.message.trim(),
+      message: interest
+        ? `[Interested in: ${interest}]\n\n${formData.message.trim()}`
+        : formData.message.trim(),
       hp_field: formData.hp_field, // honeypot: always empty for real users
     };
 
-    if (!trimmedData.name || !trimmedData.email || !trimmedData.message) {
+    if (!trimmedData.name || !trimmedData.email || !formData.message.trim()) {
       setStatusMessage("Please fill in all fields.");
       setTimeout(() => setStatusMessage(""), 5000);
       return;
@@ -47,6 +75,7 @@ const ContactUs = () => {
       });
       setStatusMessage("Message sent successfully!");
       setFormData({ name: "", email: "", message: "", hp_field: "" });
+      setInterest("");
       setTimeout(() => setStatusMessage(""), 5000);
     } catch (error) {
       const serverError = error.response?.data?.error;
@@ -100,8 +129,8 @@ const ContactUs = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
           >
-            Reach out to us for any inquiries or support. We're here to help bring
-            your AI-driven mobility solutions to life.
+            Tell us about your vehicle or your production line. Ask for a quote, a
+            datasheet or a dashboard demo, and we will get back to you.
           </motion.p>
         </motion.div>
       </section>
@@ -154,11 +183,29 @@ const ContactUs = () => {
               </div>
 
               <div className="form-group">
+                <label htmlFor="interest" className="form-label">I'm interested in</label>
+                <select
+                  id="interest"
+                  name="interest"
+                  value={interest}
+                  onChange={(e) => setInterest(e.target.value)}
+                  className="form-input form-select-dark"
+                >
+                  <option value="">Choose a topic (optional)</option>
+                  {interestOptions.map((o) => (
+                    <option key={o} value={o}>
+                      {o}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="form-group">
                 <label htmlFor="message" className="form-label">Your Message</label>
                 <textarea
                   id="message"
                   name="message"
-                  placeholder="Tell us how we can help you..."
+                  placeholder="Tell us about your vehicle or production line..."
                   rows="5"
                   value={formData.message}
                   onChange={handleChange}
@@ -263,6 +310,19 @@ const ContactUs = () => {
                   </p>
                 </div>
               </motion.div>
+            </div>
+
+            <div className="tell-us">
+              <h3 className="tell-us-title">What to tell us</h3>
+              <dl className="tell-us-list">
+                {TELL_US.map(([topic, detail]) => (
+                  <div className="tell-us-row" key={topic}>
+                    <dt>{topic}</dt>
+                    <dd>{detail}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="tell-us-note">Datasheets and pinouts are sent on request.</p>
             </div>
           </motion.div>
         </div>

@@ -10,6 +10,12 @@ import VisionPage from "./pages/Visionpage/visionpage";
 import BlogPage from "./pages/Blogpage/blogpage";
 import Demo from "./pages/DemoPage/demoPage";
 import VeloConnectLite from "./pages/VeloConnectLite/VeloConnectLite";
+import VeloConnectPro from "./pages/Products/VeloConnectPro";
+import Evcc from "./pages/Products/Evcc";
+import Telematics from "./pages/Products/Telematics";
+import Erp from "./pages/Products/Erp";
+import FactoryAutomation from "./pages/Products/FactoryAutomation";
+import ProductsHub from "./pages/Products/ProductsHub";
 import NotFound from "./pages/NotFound/notFound";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./App.css";
@@ -30,7 +36,13 @@ const App = () => {
         <Route path="/vision" element={<VisionPage />} />
         <Route path="/blog" element={<BlogPage />} />
         <Route path="/get-demo" element={<Demo />} />
+        <Route path="/products" element={<ProductsHub />} />
         <Route path="/products/veloconnect-lite" element={<VeloConnectLite />} />
+        <Route path="/products/veloconnect-pro" element={<VeloConnectPro />} />
+        <Route path="/products/evcc" element={<Evcc />} />
+        <Route path="/products/telematics" element={<Telematics />} />
+        <Route path="/products/erp" element={<Erp />} />
+        <Route path="/factory-automation" element={<FactoryAutomation />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
       <Footer />

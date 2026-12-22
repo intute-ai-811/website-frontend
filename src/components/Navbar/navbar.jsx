@@ -60,9 +60,9 @@ const Navbar = () => {
 
   const navigationLinks = [
     { to: "/", label: "Home" },
+    { to: "/products", label: "Products" },
+    { to: "/factory-automation", label: "Automation" },
     { to: "/about", label: "About Us" },
-    { to: "/vision", label: "Our Vision" },
-    { to: "/get-demo", label: "Products" },
     { to: "/team", label: "Our Team" },
     { to: "/contact", label: "Contact" },
   ];

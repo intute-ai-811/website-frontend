@@ -35,7 +35,8 @@ export default function RouteMeta() {
     setMeta("property", "og:title", meta.title);
     setMeta("property", "og:description", meta.description);
     setMeta("property", "og:type", meta.type || "website");
-    setMeta("property", "og:image", DEFAULT_IMAGE);
+    setMeta("property", "og:image", meta.image || DEFAULT_IMAGE);
+    setMeta("name", "twitter:image", meta.image || DEFAULT_IMAGE);
     setMeta("name", "twitter:title", meta.title);
     setMeta("name", "twitter:description", meta.description);
     if (meta.path) {

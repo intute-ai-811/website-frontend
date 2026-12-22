@@ -10,7 +10,7 @@ const dist = path.join(root, "dist");
 const ssrDir = path.join(root, "dist-ssr");
 
 const { render } = await import(pathToFileURL(path.join(ssrDir, "entry-server.js")).href);
-const { routes, notFoundMeta, canonicalUrl, SITE_URL } = await import(
+const { routes, notFoundMeta, canonicalUrl, SITE_URL, DEFAULT_IMAGE } = await import(
   pathToFileURL(path.join(root, "src/seo/routes.js")).href
 );
 
@@ -29,7 +29,13 @@ const headFor = (meta) => {
     `<meta property="og:description" content="${esc(meta.description)}" />`,
     `<meta name="twitter:title" content="${esc(meta.title)}" />`,
     `<meta name="twitter:description" content="${esc(meta.description)}" />`,
+    `<meta property="og:image" content="${esc(meta.image || DEFAULT_IMAGE)}" />`,
+    `<meta name="twitter:image" content="${esc(meta.image || DEFAULT_IMAGE)}" />`,
   ];
+  if (meta.jsonLd) {
+    // "<" escaped so a value can never close the script tag
+    tags.push(`<script type="application/ld+json">${JSON.stringify(meta.jsonLd).replace(/</g, "\\u003c")}</script>`);
+  }
   if (meta.path) {
     tags.push(`<link rel="canonical" href="${canonicalUrl(meta.path)}" />`);
     tags.push(`<meta property="og:url" content="${canonicalUrl(meta.path)}" />`);

@@ -1,12 +1,55 @@
 import { motion, useScroll, useTransform } from "framer-motion";
-import { Typewriter } from "react-simple-typewriter";
 import { Link } from "react-router-dom";
-import { useRef } from "react";
+import { useRef, useState, useEffect } from "react";
 import "./homepage.css";
 import nvidia from "../../assets/NvidiaImage.png";
 import opencv from "../../assets/OpenCVImage.png";
-import { FaCarCrash, FaBatteryFull, FaRoad, FaCogs } from "react-icons/fa";
 import heroVideo from "../../assets/3d-video.mp4";
+import { Section, Cards, LinkCards, Flow, Shot, List, Cta } from "../../components/Product/ProductKit";
+import { productCards } from "../Products/productCards";
+import equipFleet from "../../assets/upgrade/equip-fleet.webp";
+import fleetMap from "../../assets/upgrade/dash-fleet-map.webp";
+
+const stack = [
+  { kicker: "In the vehicle", title: "Controllers and charging", text: "VeloConnect VCU (Lite and Pro) and the EVCC for CCS charging." },
+  { kicker: "Connected", title: "Telematics module", text: "CAN data to the cloud over LTE, Wi-Fi or Ethernet." },
+  { kicker: "In the cloud", title: "App, dashboard and AI", text: "Status, faults, history and a risk outlook for every vehicle." },
+  { kicker: "On the production line", title: "Factory automation", text: "PLCs, winding machines, motor test benches and ERP CRM to run the factory." },
+];
+
+const readSendAct = [
+  { title: "Read", text: "Controllers read switches, sensors and charging signals." },
+  { title: "Send", text: "Telematics streams CAN data from every vehicle." },
+  { title: "Act", text: "Dashboards and AI show what to service, and when." },
+];
+
+const story = [
+  { title: "Control", text: "A VeloConnect VCU runs the vehicle: inputs, motor, loads and charging." },
+  { title: "Safety", text: "Proven on the ramp: slope tests and automatic braking before a vehicle ships." },
+  { title: "Connectivity", text: "The telematics module streams CAN and GPS data every few seconds." },
+  { title: "Cloud", text: "A fleet map, live charts, fault history and raw data export." },
+  { title: "Driver", text: "The VeloConnect app shows speed, range, charge and faults on the phone." },
+  { title: "Intelligence", text: "Daily sensor checks, ranges re-learned weekly and a 14-day risk outlook." },
+];
+
+const WELCOME_LINES = ["Welcome to Intute.ai", "Empowering AI Innovations", "Shaping a Sustainable Future"];
+
+// Cycles the welcome lines. Server render and no-JS visitors see the first line.
+function RotatingWelcome() {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    const t = setInterval(() => setI((n) => (n + 1) % WELCOME_LINES.length), 3500);
+    return () => clearInterval(t);
+  }, []);
+  return (
+    <p className="hero-welcome" aria-live="off">
+      <span key={i} className="hero-welcome-line">
+        {WELCOME_LINES[i]}
+      </span>
+    </p>
+  );
+}
 
 const Home = () => {
   const containerRef = useRef(null);
@@ -18,33 +61,6 @@ const Home = () => {
   const heroY = useTransform(scrollYProgress, [0, 1], ["0%", "20%"]);
   const heroOpacity = useTransform(scrollYProgress, [0, 0.5], [1, 0.4]);
 
-  const features = [
-    {
-      icon: FaCarCrash,
-      title: "Driver Behavior Monitoring",
-      description: "Detect fatigue, distraction, and unsafe driving patterns using vision-based AI.",
-      color: "yellow"
-    },
-    {
-      icon: FaBatteryFull,
-      title: "Predictive Diagnostics",
-      description: "Track battery, tyre, and vehicle health with real-time alerts and analytics.",
-      color: "orange"
-    },
-    {
-      icon: FaCogs,
-      title: "Fleet Intelligence",
-      description: "Monitor and analyze vehicle usage, location, and efficiency at scale.",
-      color: "yellow"
-    },
-    {
-      icon: FaRoad,
-      title: "Road & Environment Analysis",
-      description: "Evaluate road quality and environmental conditions to enhance safety.",
-      color: "orange"
-    }
-  ];
-
   return (
     <div className="home-page-container" ref={containerRef}>
       {/* Animated Background */}
@@ -53,70 +69,40 @@ const Home = () => {
       <div className="home-bg-grid"></div>
 
       {/* Hero Section */}
-      <motion.section 
-        className="hero-section"
-        style={{ y: heroY }}
-      >
-        <motion.div 
-          className="hero-overlay"
-          style={{ opacity: heroOpacity }}
-        ></motion.div>
+      <motion.section className="hero-section" style={{ y: heroY }}>
+        <motion.div className="hero-overlay" style={{ opacity: heroOpacity }}></motion.div>
 
         <div className="hero-content-wrapper">
-          <motion.div
-            className="hero-text-content"
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <motion.div
-              className="hero-accent-line"
-              initial={{ scaleX: 0 }}
-              animate={{ scaleX: 1 }}
-              transition={{ duration: 1.2, delay: 0.2 }}
-            ></motion.div>
+          <div className="hero-text-content">
+            <div className="hero-accent-line"></div>
 
-            <h1 className="hero-title">
-              <span className="visually-hidden">
-                Intute.ai – AI-powered mobility, EV control and driver safety solutions
-              </span>
-              <span aria-hidden="true">
-              <Typewriter
-                words={[
-                  "Welcome to Intute.ai",
-                  "Empowering AI Innovations",
-                  "Shaping a Sustainable Future",
-                ]}
-                loop={true}
-                cursor={true}
-                cursorStyle="|"
-                typeSpeed={70}
-                deleteSpeed={20}
-                delaySpeed={7000}
-              />
-              </span>
+            <RotatingWelcome />
+
+            <h1 className="hero-title hero-title-static">
+              Electronics, software and automation for electric vehicles.
             </h1>
 
-            <motion.p
-              className="hero-description"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-            >
-              Empowering innovation through AI-driven solutions.
-              Revolutionizing industries with advanced technologies for a
-              sustainable future.
-            </motion.p>
+            <p className="hero-description">
+              Vehicle controllers, charging systems, connected-fleet software and factory
+              automation, from one team.
+            </p>
 
-            <motion.div
-              className="dpiit-badge"
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.6, delay: 0.6 }}
-            >
+            <div className="hero-actions">
+              <Link to="/products" className="cta-button">
+                <span>Explore our products</span>
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </Link>
+              <Link to="/contact" className="hero-secondary-btn">
+                Discuss your project
+              </Link>
+            </div>
+
+            <div className="dpiit-badge">
               <span className="badge-text">DPIIT REGISTERED STARTUP</span>
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
 
           <motion.div
             className="hero-video-wrapper"
@@ -125,148 +111,121 @@ const Home = () => {
             transition={{ duration: 1, delay: 0.3 }}
           >
             <div className="video-glow-effect"></div>
-            <video
-              src={heroVideo}
-              autoPlay
-              loop
-              muted
-              playsInline
-              className="hero-video"
-            />
+            <video src={heroVideo} autoPlay loop muted playsInline className="hero-video" aria-hidden="true" />
           </motion.div>
         </div>
       </motion.section>
 
-      {/* Automate CTA Section */}
-      <motion.section
-        className="automate-cta-section"
-        initial={{ opacity: 0, y: 40 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
-        viewport={{ once: true, amount: 0.3 }}
-      >
-        <div className="automate-content">
-          <motion.div
-            className="section-label"
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ delay: 0.2 }}
-            viewport={{ once: true }}
-          >
-            <span>AI-Powered Automation</span>
-          </motion.div>
+      <div className="pp-scope home-sections">
+        <Section
+          eyebrow="The offering"
+          title={
+            <>
+              One stack, from the vehicle <span className="pp-accent">to the decision</span>
+            </>
+          }
+          lead="Intute.ai designs the electronics inside the vehicle, the link that carries its data, and the software that turns that data into action. The same team also automates the factory that builds it."
+        >
+          <Cards items={stack} cols={4} />
+          <div style={{ marginTop: 28 }}>
+            <Flow steps={readSendAct} />
+          </div>
+        </Section>
 
-          <h2 className="automate-title">
-            Your Fast Lane to{" "}
-            <span className="highlight-word">AI-Powered</span> Automation
-          </h2>
+        <Section eyebrow="Products" title="Choose what your project needs" tint>
+          <LinkCards items={productCards} cols={3} />
+        </Section>
 
-          <p className="automate-description">
-            Skip the complexity — design and deploy smart automation workflows in minutes.
-            Accelerate operations, reduce manual effort, and build intelligent systems with 
-            no programming expertise needed.
-          </p>
+        <Section
+          eyebrow="How it fits together"
+          title="From the road to the decision"
+          lead="Six steps, one team: what happens between a vehicle leaving the factory and a fleet manager deciding what to service."
+        >
+          <Cards items={story} cols={3} numbered />
+        </Section>
 
-          <Link to="/get-demo" className="cta-button">
-            <span>Explore Our Products</span>
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-              <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-            </svg>
-          </Link>
-        </div>
-      </motion.section>
+        <Section eyebrow="Where it runs" title="Two-wheelers to excavators" tint>
+          <div className="pp-split">
+            <div>
+              <p className="pp-lead" style={{ marginTop: 0 }}>
+                The same controllers and cloud platform run electric two- and three-wheelers,
+                and fleets of electric loaders, excavators and forklifts.
+              </p>
+              <List
+                items={[
+                  "Android apps for 2W and 3W riders on Google Play",
+                  "Fleet dashboards for vehicles and site machines",
+                  "White-label delivery under the customer's own brand",
+                ]}
+              />
+              <div className="pp-actions">
+                <Link className="pp-btn pp-btn-ghost" to="/products/telematics">
+                  See the dashboard and app
+                </Link>
+              </div>
+            </div>
+            <div className="pp-grid" style={{ gap: 16 }}>
+              <Shot src={fleetMap} alt="Fleet map showing vehicles online and offline" caption="Fleet map. Demo data." />
+              <Shot src={equipFleet} alt="Fleet table of an electric loader, excavator and forklift" caption="Machine fleet overview. Demo data." />
+            </div>
+          </div>
+        </Section>
+
+        <Section eyebrow="AI analytics" title="Know which vehicle needs attention">
+          <div className="pp-card">
+            <span className="pp-card-kicker">
+              Charge-time prediction <span className="pp-pill pp-pill-outline">In development</span>
+            </span>
+            <div className="pp-stat-row" style={{ marginTop: 12 }}>
+              <div>
+                <div className="pp-stat pp-accent">81.1%</div>
+                <p>of charge-time predictions within 10% of the actual time.</p>
+              </div>
+              <div>
+                <div className="pp-stat">32.1%</div>
+                <p>for a simple charging-rate estimate on the same charges.</p>
+              </div>
+              <div>
+                <div className="pp-stat">14 days</div>
+                <p>Risk outlook that ranks vehicles and suggests what to check.</p>
+              </div>
+            </div>
+            <p className="pp-note">
+              Model in testing; figures from our test data.{" "}
+              <Link to="/products/telematics">How the analytics work</Link>.
+            </p>
+          </div>
+        </Section>
+      </div>
 
       {/* Partners Section */}
-      <motion.section
-        className="partners-section"
-        initial={{ opacity: 0, y: 40 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
-        viewport={{ once: true, amount: 0.3 }}
-      >
+      <section className="partners-section">
         <div className="partners-container">
           <div className="partners-glow"></div>
-          
+
           <p className="partners-text">
-            Backed by technology leaders like <strong>NVIDIA</strong> and <strong>OpenCV</strong>, 
-            our solutions power intelligent automation across <strong>manufacturing</strong>, <strong>mobility</strong>, 
-            and <strong>embedded AI</strong> systems — delivering scalable performance and real-time 
-            insights where it matters most.
+            Built with technology from <strong>NVIDIA</strong> and <strong>OpenCV</strong> for
+            computer vision and embedded AI, alongside our own controllers, firmware and cloud
+            software.
           </p>
 
           <div className="partners-logos">
-            <motion.div 
-              className="logo-wrapper"
-              whileHover={{ scale: 1.1, rotate: 2 }}
-              transition={{ type: "spring", stiffness: 300 }}
-            >
-              <img src={nvidia} alt="NVIDIA" className="partner-logo" />
-            </motion.div>
-            <motion.div 
-              className="logo-wrapper"
-              whileHover={{ scale: 1.1, rotate: -2 }}
-              transition={{ type: "spring", stiffness: 300 }}
-            >
-              <img src={opencv} alt="OpenCV" className="partner-logo" />
-            </motion.div>
+            <div className="logo-wrapper">
+              <img src={nvidia} alt="NVIDIA" className="partner-logo" loading="lazy" />
+            </div>
+            <div className="logo-wrapper">
+              <img src={opencv} alt="OpenCV" className="partner-logo" loading="lazy" />
+            </div>
           </div>
         </div>
-      </motion.section>
+      </section>
 
-      {/* Features Grid Section */}
-      <motion.section
-        className="features-showcase"
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ duration: 0.8 }}
-        viewport={{ once: true, amount: 0.2 }}
-      >
-        <div className="features-header">
-          <motion.div
-            className="section-label"
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ delay: 0.2 }}
-            viewport={{ once: true }}
-          >
-            <span>Capabilities</span>
-          </motion.div>
-
-          <h2 className="features-title">
-            Smarter Possibilities with{" "}
-            <span className="highlight-word">AI-Powered</span> Automation
-          </h2>
-        </div>
-
-        <div className="features-grid">
-          {features.map((feature, index) => {
-            const Icon = feature.icon;
-            return (
-              <motion.article
-                key={index}
-                className={`feature-card feature-${feature.color}`}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ 
-                  duration: 0.6, 
-                  delay: index * 0.1,
-                  ease: [0.22, 1, 0.36, 1]
-                }}
-                viewport={{ once: true, amount: 0.2 }}
-                whileHover={{ y: -8 }}
-              >
-                <div className="feature-icon-wrapper">
-                  <Icon className="feature-icon" />
-                  <div className="icon-glow"></div>
-                </div>
-                
-                <h3 className="feature-title">{feature.title}</h3>
-                <p className="feature-description">{feature.description}</p>
-              </motion.article>
-            );
-          })}
-        </div>
-      </motion.section>
+      <div className="pp-scope">
+        <Cta
+          title="Tell us about your vehicle or your production line"
+          text="Ask for a quote, a datasheet or a dashboard demo. We reply from info@intute.in."
+        />
+      </div>
     </div>
   );
 };
