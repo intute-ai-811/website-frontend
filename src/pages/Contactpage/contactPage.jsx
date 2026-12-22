@@ -11,7 +11,7 @@ import { MdEmail } from "react-icons/md";
 const MapComponent = lazy(() => import("../../components/MapComponent"));
 
 const ContactUs = () => {
-  const [formData, setFormData] = useState({ name: "", email: "", message: "", website: "" });
+  const [formData, setFormData] = useState({ name: "", email: "", message: "", hp_field: "" });
   const [statusMessage, setStatusMessage] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const isSubmittingRef = useRef(false);
@@ -28,7 +28,7 @@ const ContactUs = () => {
       name: formData.name.trim(),
       email: formData.email.trim(),
       message: formData.message.trim(),
-      website: formData.website, // honeypot: always empty for real users
+      hp_field: formData.hp_field, // honeypot: always empty for real users
     };
 
     if (!trimmedData.name || !trimmedData.email || !trimmedData.message) {
@@ -46,7 +46,7 @@ const ContactUs = () => {
         headers: { "Content-Type": "application/json" },
       });
       setStatusMessage("Message sent successfully!");
-      setFormData({ name: "", email: "", message: "", website: "" });
+      setFormData({ name: "", email: "", message: "", hp_field: "" });
       setTimeout(() => setStatusMessage(""), 5000);
     } catch (error) {
       const serverError = error.response?.data?.error;
@@ -169,14 +169,14 @@ const ContactUs = () => {
 
               {/* Honeypot for spam bots: hidden from people and screen readers */}
               <div className="contact-hp" aria-hidden="true">
-                <label htmlFor="website">Website</label>
+                <label htmlFor="hp_field">Leave this field empty</label>
                 <input
                   type="text"
-                  id="website"
-                  name="website"
+                  id="hp_field"
+                  name="hp_field"
                   tabIndex={-1}
                   autoComplete="off"
-                  value={formData.website}
+                  value={formData.hp_field}
                   onChange={handleChange}
                 />
               </div>
