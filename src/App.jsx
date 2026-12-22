@@ -19,11 +19,14 @@ import ProductsHub from "./pages/Products/ProductsHub";
 import NotFound from "./pages/NotFound/notFound";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./App.css";
+import "./components/Reveal/reveal.css";
+import useReveal from "./components/Reveal/useReveal";
 
 // The router itself lives in main.jsx (browser) and entry-server.jsx (prerender).
 // When adding a route here, also add it to src/seo/routes.js so it gets
 // a title, description, prerendered HTML and a sitemap entry.
 const App = () => {
+  useReveal();
   return (
     <>
       <RouteMeta />
