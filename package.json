@@ -36,5 +36,8 @@
     "type": "git",
     "url": "git+https://github.com/intute-ai-811/website-frontend.git"
   },
-  "homepage": "https://www.intute.in"
+  "homepage": "https://www.intute.in",
+  "engines": {
+    "node": ">=20"
+  }
 }
